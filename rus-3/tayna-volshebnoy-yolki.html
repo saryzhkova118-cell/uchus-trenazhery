@@ -82,7 +82,7 @@ function showAward(tested,first,preview=false){
  addLine(tier?'награждается':'вручается','16px');addLine(fullName,'clamp(24px,5vw,38px)',true);
  addLine('за прохождение интерактивной игры','16px');addLine(game,'clamp(16px,3vw,24px)',true);
  addLine('Русский язык · '+person.grade+' класс','16px');addLine('Первая попытка: '+first+' из 25 заданий','16px',true);
- addLine('Светлана Анатольевна · '+date,'13px');addLine('С НОВЫМ ГОДОМ!','18px',true);box.append(cert);
+ addLine('Репетитор по русскому языку','13px');addLine('Рыжкова Светлана Анатольевна · '+date,'14px',true);addLine('С НОВЫМ ГОДОМ!','18px',true);box.append(cert);
  const controls=document.createElement('div');controls.id='awardControls';controls.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 0';box.append(controls);
  const print=document.createElement('button');print.type='button';print.textContent='Печать / сохранить PDF';print.onclick=()=>{document.body.classList.add('award-print');try{window.print()}finally{setTimeout(()=>document.body.classList.remove('award-print'),1000)}};controls.append(print);
  const note=document.createElement('p');note.style.cssText='font-size:14px;color:#554b3c;margin:8px 0 0';note.textContent=preview?'Это демонстрационный образец. Результат в журнал не передаётся.':'Награда определяется по количеству заданий с ошибками в первой попытке. Результат в журнале не влияет на получение награды.';box.append(note);
@@ -122,7 +122,7 @@ function showAward(tested,first,preview=false){
  label('за прохождение новогодней интерактивной игры',690,32,'#443b35',false);
  label(game,755,43,band,true);label('Русский язык · '+person.grade+' класс',817,31,'#443b35',false);
  label('Первая попытка: '+first+' из 25 заданий',875,30,band,true);
- label('Светлана Анатольевна · '+date,941,26,'#443b35',false);
+ label('Репетитор по русскому языку',925,25,'#443b35',false);label('Рыжкова Светлана Анатольевна · '+date,955,26,'#443b35',true);
  ctx.fillStyle='rgba(12,40,67,.85)';ctx.fillRect(545,1027,510,52);ctx.strokeStyle=metal;ctx.lineWidth=2;ctx.strokeRect(545,1027,510,52);label('С НОВЫМ ГОДОМ!',1052,31,'#fff5d5',true);
  const png=canvas.toDataURL('image/png');if(!png.startsWith('data:image/png;base64,')||png.length<100)throw Error('PNG unavailable');a.href=png;img.src=png;
  }
